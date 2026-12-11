@@ -293,14 +293,19 @@ function LocalParkPackCard({
             {park.isMember && <Badge className="border-none">Joined</Badge>}
           </div>
         </div>
-        <h3 className="font-display text-xl font-bold">{park.name} Pack</h3>
+        <h3 className="font-display text-xl font-bold">
+          <Link href={`/parks/${park.id}`} className="hover:text-primary hover:underline">{park.name} Pack</Link>
+        </h3>
         <p className="mt-1 text-sm text-muted-foreground">
           {park.address || `${park.city}, ${park.state}`}
         </p>
         <p className="mt-4 flex-1 text-sm leading-relaxed text-foreground/75">
           Meet dogs and people who walk, play, and plan meetups around {park.name}.
         </p>
-        <div className="mt-5 border-t border-border/40 pt-4">
+        <div className="mt-5 flex flex-col gap-2 border-t border-border/40 pt-4">
+          <Button asChild variant="outline" className="w-full rounded-full">
+            <Link href={`/parks/${park.id}`}>View pack</Link>
+          </Button>
           {isUserLoggedIn ? (
             <Button
               className="w-full rounded-full"

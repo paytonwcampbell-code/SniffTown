@@ -116,6 +116,7 @@ describe("signed-in mobile park-pack creation", () => {
     ]);
     const creatorButton = screen.root.findAllByType("button").find((node) => node.props.children === "Pack creator");
     expect(creatorButton.props.disabled).toBe(true);
+    expect(screen.root.findAllByType("button").some((node) => node.props.children === "View pack")).toBe(true);
     expect(screen.root.findAllByProps({ testID: "park-pack-name" })).toHaveLength(0);
     await press(byId("start-park-pack"));
     for (const id of ["park-pack-name", "park-pack-address", "park-pack-description"]) expect(byId(id).props.value).toBe("");

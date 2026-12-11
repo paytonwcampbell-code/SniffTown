@@ -46,7 +46,9 @@ function ParkPackRows({
           <div className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
               <div className="flex flex-wrap items-center gap-3 mb-1">
-                <h3 className="font-display font-bold text-xl">{park.name} Pack</h3>
+                <h3 className="font-display font-bold text-xl">
+                  <Link href={`/parks/${park.id}`} className="hover:text-primary hover:underline">{park.name} Pack</Link>
+                </h3>
                 {park.offLeash && <Badge variant="secondary">Off-leash area</Badge>}
                 {park.communityCreated && (
                   <Badge variant="outline">Community-created</Badge>
@@ -58,6 +60,10 @@ function ParkPackRows({
                 {park.address || `Meets around ${park.name} in ${park.city}`}
               </p>
             </div>
+            <div className="flex shrink-0 flex-col gap-2 sm:flex-row">
+            <Button asChild variant="outline" className="w-full sm:w-auto">
+              <Link href={`/parks/${park.id}`}>View pack</Link>
+            </Button>
             <Button
               variant={park.isMember ? "outline" : "secondary"}
               className="shrink-0 w-full sm:w-auto"
@@ -66,6 +72,7 @@ function ParkPackRows({
             >
               {isPending ? "Updating..." : park.isMember ? "Leave pack" : "Join local pack"}
             </Button>
+            </div>
           </div>
         </Card>
       ))}

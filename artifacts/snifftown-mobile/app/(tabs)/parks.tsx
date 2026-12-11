@@ -69,7 +69,14 @@ function ParkCard({ park }: { park: Park }) {
           {!!park.address && <Text style={[styles.address, { color: c.mutedForeground }]}>{park.address}</Text>}
         </Pressable>
         <Text style={[styles.members, { color: c.mutedForeground }]}>{park.memberCount} {park.memberCount === 1 ? "neighbor" : "neighbors"} in this pack</Text>
-        <ActionButton label={park.isCreator ? "Pack creator" : park.isMember ? "Joined" : "Join park pack"} secondary={park.isMember} disabled={membership.isPending || park.isCreator} onPress={toggleMembership} icon={park.isCreator ? "shield" : park.isMember ? "check" : "plus"} />
+        <View style={styles.actions}>
+          <View style={styles.actionSlot}>
+            <ActionButton label="View pack" onPress={() => router.push(`/park/${park.id}`)} icon="arrow-right" />
+          </View>
+          <View style={styles.actionSlot}>
+            <ActionButton label={park.isCreator ? "Pack creator" : park.isMember ? "Joined" : "Join"} secondary disabled={membership.isPending || park.isCreator} onPress={toggleMembership} icon={park.isCreator ? "shield" : park.isMember ? "check" : "plus"} />
+          </View>
+        </View>
       </View>
     </View>
   );
@@ -308,5 +315,7 @@ const styles = StyleSheet.create({
   badge: { fontSize: 9, fontWeight: "800", paddingHorizontal: 6, paddingVertical: 4, borderRadius: 9 },
   address: { fontSize: 13, lineHeight: 18 },
   members: { fontSize: 12, fontWeight: "600" },
+  actions: { flexDirection: "row", gap: 8 },
+  actionSlot: { flex: 1 },
   loading: { flex: 1, alignItems: "center", justifyContent: "center", gap: 13, padding: 24 },
 });
